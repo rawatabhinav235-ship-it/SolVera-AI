@@ -86,7 +86,7 @@ def generate_verification_pdf(
     story.append(Spacer(1, 6*mm))
 
     story.append(Paragraph(
-        "SolVera AI - Document Verification Report",
+        "Solar Sahayak AI - Document Verification Report",
         styles["SolVeraTitle"]
     ))
 
