@@ -65,4 +65,17 @@ def logout_employee():
 def is_authorized_employee(user_id):
     """Check approved Supabase employee IDs."""
     allowed_ids = get_secret('AUTHORIZED_EMPLOYEE_IDS')
-    return bool(user_id and str(user_id) in {str(item) for item in allowed_ids})
+
+    if isinstance(allowed_ids, str):
+        allowed_ids = [
+            item.strip()
+            for item in allowed_ids.split(",")
+            if item.strip()
+        ]
+
+    return bool(
+        user_id
+        and str(user_id) in {
+            str(item).strip() for item in allowed_ids
+        }
+    )
