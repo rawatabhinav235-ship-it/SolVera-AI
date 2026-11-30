@@ -1,3 +1,15 @@
+
+# SOLAR SAHAYAK AI - MODULE PATH FIX
+
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODULES_PATH = PROJECT_ROOT / "modules"
+
+if str(MODULES_PATH) not in sys.path:
+    sys.path.insert(0, str(MODULES_PATH))
+
 from solvera_config import get_secret
 
 import streamlit as st
